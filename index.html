@@ -841,6 +841,311 @@
   .modal-close-text:hover { color: var(--gdark); }
 
 
+
+  /* ══ ORDER SYSTEM ══ */
+
+  :root {
+    --g:   #15803D;
+    --gd:  #14532D;
+    --gl:  #F0FDF4;
+    --gm:  #BBF7D0;
+    --t:   #1A1A1A;
+    --mt:  #4B5563;
+    --b:   rgba(20,83,45,.12);
+    --w:   #FFFFFF;
+    --red: #F97316;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Karla', sans-serif; background: #F9FAF9; color: var(--t); min-height: 100vh; padding-bottom: 100px; }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--b);
+    padding: 0 16px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .topbar-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; color: var(--gd); text-decoration: none; }
+  .topbar-logo span { color: var(--g); }
+  .cart-btn {
+    position: relative; background: var(--g); color: #fff;
+    border: none; border-radius: 50px; padding: .5rem 1.1rem;
+    font-family: 'Karla', sans-serif; font-weight: 700; font-size: .85rem;
+    cursor: pointer; display: flex; align-items: center; gap: .4rem;
+    transition: transform .15s;
+  }
+  .cart-btn:active { transform: scale(.97); }
+  .cart-count {
+    background: #fff; color: var(--g);
+    width: 20px; height: 20px; border-radius: 50%;
+    font-size: .72rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── HERO ── */
+  .page-hero {
+    background: linear-gradient(135deg, var(--gd), #052e16);
+    padding: 28px 20px 24px; text-align: center; color: #fff;
+  }
+  .page-hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; }
+  .page-hero p { font-size: .88rem; opacity: .8; margin-top: 4px; }
+
+  /* ── DELIVERY TOGGLE ── */
+  .delivery-toggle {
+    display: flex; gap: 8px;
+    background: #fff; border-radius: 16px; padding: 12px 16px;
+    margin: 14px 12px 0; border: 1px solid var(--b);
+    box-shadow: 0 2px 8px rgba(20,83,45,.06);
+  }
+  .toggle-btn {
+    flex: 1; padding: .7rem; border-radius: 10px; border: 1.5px solid var(--b);
+    background: #fff; font-family: 'Karla', sans-serif;
+    font-size: .9rem; font-weight: 700; color: var(--mt); cursor: pointer;
+    transition: all .2s; display: flex; align-items: center; justify-content: center; gap: .4rem;
+  }
+  .toggle-btn.active { background: var(--gl); border-color: var(--g); color: var(--gd); }
+
+  /* ── ADDRESS FORM ── */
+  .address-box {
+    background: #fff; border-radius: 16px; padding: 16px;
+    margin: 10px 12px 0; border: 1px solid var(--b);
+    box-shadow: 0 2px 8px rgba(20,83,45,.06);
+    display: none;
+  }
+  .address-box.show { display: block; }
+  .address-box h3 { font-size: .9rem; font-weight: 700; color: var(--gd); margin-bottom: 10px; }
+  .addr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .addr-row.full { grid-template-columns: 1fr; }
+  .addr-group label { font-size: .72rem; color: var(--mt); font-weight: 600; display: block; margin-bottom: 3px; }
+  .addr-group input {
+    width: 100%; background: var(--gl); border: 1px solid var(--b);
+    border-radius: 8px; padding: .6rem .8rem;
+    font-family: 'Karla', sans-serif; font-size: .88rem; color: var(--t); outline: none;
+  }
+  .addr-group input:focus { border-color: var(--g); }
+
+  /* ── NAME INPUT ── */
+  .name-box {
+    background: #fff; border-radius: 16px; padding: 16px;
+    margin: 10px 12px 0; border: 1px solid var(--b);
+    box-shadow: 0 2px 8px rgba(20,83,45,.06);
+  }
+  .name-box h3 { font-size: .9rem; font-weight: 700; color: var(--gd); margin-bottom: 10px; }
+  .name-box input {
+    width: 100%; background: var(--gl); border: 1px solid var(--b);
+    border-radius: 8px; padding: .6rem .8rem;
+    font-family: 'Karla', sans-serif; font-size: .88rem; color: var(--t); outline: none;
+  }
+  .name-box input:focus { border-color: var(--g); }
+
+  /* ── CATEGORY TABS ── */
+  .cat-tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 14px 12px 0;
+    scrollbar-width: none;
+  }
+  .cat-tabs::-webkit-scrollbar { display: none; }
+  .cat-tab {
+    background: #fff; border: 1px solid var(--b); color: var(--mt);
+    padding: .45rem 1rem; border-radius: 50px;
+    font-family: 'Karla', sans-serif; font-size: .82rem; font-weight: 600;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0; transition: all .18s;
+  }
+  .cat-tab.active { background: var(--g); border-color: var(--g); color: #fff; }
+
+  /* ── MENU ITEMS ── */
+  .cat-panel { display: none; padding: 10px 12px 0; }
+  .cat-panel.active { display: block; }
+
+  .menu-item {
+    background: #fff; border: 1px solid var(--b); border-radius: 16px;
+    margin-bottom: 10px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(20,83,45,.04);
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .menu-item.item-active {
+    border-color: #F97316;
+    box-shadow:
+      0 0 0 2px rgba(249,115,22,.15),
+      0 4px 24px rgba(249,115,22,.2);
+  }
+  .item-main {
+    display: flex; align-items: center; gap: 12px; padding: 14px;
+    cursor: pointer;
+  }
+  .item-emoji { font-size: 2rem; flex-shrink: 0; width: 48px; text-align: center; }
+  .item-info { flex: 1; }
+  .item-name { font-weight: 700; font-size: .95rem; color: var(--t); }
+  .item-desc { font-size: .75rem; color: var(--mt); margin-top: 2px; line-height: 1.4; }
+  .item-prices { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .price-opt {
+    background: var(--gl); border: 1.5px solid var(--b);
+    border-radius: 8px; padding: .25rem .6rem;
+    font-size: .78rem; font-weight: 700; color: var(--gd);
+    cursor: pointer; transition: all .15s; white-space: nowrap;
+  }
+  .item-prices .price-opt:not(.selected) { border-style: dashed; opacity: .75; }
+  .price-opt.selected { background: var(--g); border-color: var(--g); color: #fff; }
+  .add-btn {
+    background: var(--gl); border: 1.5px solid var(--g);
+    color: var(--g); border-radius: 50%; width: 34px; height: 34px;
+    font-size: 1.3rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all .15s;
+  }
+  .add-btn:active { background: var(--g); color: #fff; transform: scale(.92); }
+
+  /* ── CONFIGURATOR (inline) ── */
+  .item-config {
+    display: none; border-top: 2px solid #F97316;
+    padding: 16px 14px 14px;
+    background: linear-gradient(135deg, #FFF4ED, #FFEDD5);
+    box-shadow: inset 0 2px 8px rgba(249,115,22,.08);
+  }
+  .item-config.open {
+    display: block;
+    box-shadow:
+      0 0 0 2px #F97316,
+      0 0 20px rgba(249,115,22,.25),
+      0 0 40px rgba(249,115,22,.10);
+    border-radius: 0 0 16px 16px;
+  }
+  .config-section { margin-bottom: 0; }
+  .config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin-bottom: 12px;
+  }
+  .config-grid .config-section { margin-bottom: 0; }
+  @media (max-width: 500px) {
+    .config-grid { grid-template-columns: 1fr; }
+  }
+  .config-label { font-size: .72rem; font-weight: 700; color: var(--gd); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .config-label.required::after { content: " *"; color: #F97316; }
+  .config-section.error .config-label { color: #F97316; }
+  .config-section.error .config-options { outline: 2px solid #F97316; border-radius: 10px; padding: 4px; }
+  .config-options { display: flex; flex-wrap: wrap; gap: 6px; }
+  .config-opt {
+    background: #fff; border: 1.5px solid var(--b);
+    border-radius: 8px; padding: .3rem .7rem;
+    font-size: .82rem; font-weight: 600; color: var(--mt);
+    cursor: pointer; transition: all .15s; user-select: none;
+  }
+  .config-opt.selected { background: #16A34A; border-color: #16A34A; color: #fff; }
+  .config-opt.extra { border-style: dashed; }
+  .config-opt.extra.selected { background: #F97316; border-color: #F97316; border-style: solid; color:#fff; }
+  .config-note { display: flex; flex-direction: column; gap: 3px; }
+  .config-note textarea {
+    width: 100%; background: #fff; border: 1px solid var(--b);
+    border-radius: 8px; padding: .5rem .7rem; resize: none; height: 60px;
+    font-family: 'Karla', sans-serif; font-size: .82rem; color: var(--t); outline: none;
+  }
+  .config-note textarea:focus { border-color: var(--g); }
+  .config-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn-add-cart {
+    flex: 1; background: #F97316; color: #fff; border: none;
+    border-radius: 50px; padding: .75rem; font-family: 'Karla', sans-serif;
+    font-size: .95rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(249,115,22,.25);
+    transition: transform .15s;
+  }
+  .btn-add-cart:active { transform: scale(.97); }
+  .btn-cancel {
+    background: #fff; color: var(--mt); border: 1px solid var(--b);
+    border-radius: 50px; padding: .75rem 1.2rem;
+    font-family: 'Karla', sans-serif; font-size: .88rem; font-weight: 600; cursor: pointer;
+  }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45);
+    backdrop-filter: blur(4px); z-index: 200;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-drawer {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 201;
+    background: #fff; border-radius: 24px 24px 0 0;
+    max-height: 88vh; display: flex; flex-direction: column;
+    transform: translateY(100%); transition: transform .32s cubic-bezier(.22,1,.36,1);
+  }
+  .cart-drawer.open { transform: translateY(0); }
+  .cart-handle { width: 40px; height: 4px; background: #e5e7eb; border-radius: 2px; margin: 12px auto 0; flex-shrink: 0; }
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px 10px; border-bottom: 1px solid var(--b); flex-shrink: 0;
+  }
+  .cart-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 1px; color: var(--gd); }
+  .cart-close { background: #f3f4f6; border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 1.1rem; cursor: pointer; }
+  .cart-body { flex: 1; overflow-y: auto; padding: 10px 20px; }
+  .cart-empty { text-align: center; padding: 40px 0; color: var(--mt); font-size: .9rem; }
+  .cart-empty div { font-size: 2.5rem; margin-bottom: 8px; }
+
+  .cart-line {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 0; border-bottom: 1px solid #f3f4f6;
+  }
+  .cart-line:last-child { border-bottom: none; }
+  .cart-line-info { flex: 1; }
+  .cart-line-name { font-weight: 700; font-size: .9rem; }
+  .cart-line-detail { font-size: .75rem; color: var(--mt); margin-top: 2px; line-height: 1.5; }
+  .cart-line-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--gd); flex-shrink: 0; }
+  .cart-line-del {
+    background: none; border: none; color: #d1d5db; cursor: pointer; font-size: 1rem;
+    padding: 2px; flex-shrink: 0; transition: color .15s;
+  }
+  .cart-line-del:hover { color: #F97316; }
+
+  .cart-summary {
+    border-top: 2px solid var(--b); padding: 14px 20px 0; flex-shrink: 0;
+  }
+  .cart-total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .cart-total-row span:first-child { font-size: .88rem; color: var(--mt); }
+  .cart-total-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--gd); }
+  .delivery-note { font-size: .75rem; color: var(--mt); margin-bottom: 12px; }
+
+  .btn-send-order {
+    width: 100%; background: #25D366; color: #fff; border: none;
+    border-radius: 50px; padding: 1rem;
+    font-family: 'Karla', sans-serif; font-size: 1.05rem; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .6rem;
+    box-shadow: 0 4px 20px rgba(37,211,102,.3);
+    margin-bottom: 16px; transition: transform .15s;
+  }
+  .btn-send-order:active { transform: scale(.98); }
+
+  /* ── FLOATING CART ── */
+  .float-cart {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--gd); color: #fff; border: none; border-radius: 50px;
+    padding: .9rem 2rem; font-family: 'Karla', sans-serif;
+    font-weight: 700; font-size: 1rem; cursor: pointer;
+    display: none; align-items: center; gap: .6rem;
+    box-shadow: 0 8px 28px rgba(20,83,45,.35); z-index: 50;
+    white-space: nowrap; transition: transform .15s;
+  }
+  .float-cart.show { display: flex; }
+  .float-cart:active { transform: translateX(-50%) scale(.97); }
+  .float-badge {
+    background: #fff; color: var(--gd); border-radius: 50%;
+    width: 24px; height: 24px; font-size: .78rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-sep {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 1px;
+    color: var(--g); padding: 16px 12px 4px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-sep::after { content: ''; flex: 1; height: 1px; background: var(--b); }
+
+
+  /* Override float-cart z-index to be above menu modal */
+  .float-cart { z-index: 2100; }
+  .cart-overlay { z-index: 2200; }
+  .cart-drawer { z-index: 2300; }
 </style>
 </head>
 <body>
@@ -854,7 +1159,7 @@
     <li><a href="#ubicacion">Ubicación</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
-  <a href="https://wa.me/34641009470" target="_blank" class="nav-cta">📞 Pedir por WhatsApp</a>
+  <a href="order.html" class="nav-cta">🛒 Pedir Ahora</a>
   <div class="hamburger" onclick="toggleMenu()">
     <span></span><span></span><span></span>
   </div>
@@ -888,7 +1193,7 @@
     </h1>
     <p class="hero-sub">Sabores auténticos, ingredientes frescos y el mejor servicio a domicilio en Espartinas y alrededores.</p>
     <div class="hero-actions">
-      <a href="https://wa.me/34641009470" target="_blank" class="btn-primary">
+      <a href="order.html" class="btn-primary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A12 12 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.21-1.25-6.22-3.48-8.52zM12 22a9.96 9.96 0 0 1-5.08-1.39l-.36-.22-3.74.95.99-3.63-.24-.38A9.96 9.96 0 0 1 2 12C2 6.48 6.48 2 12 2s10 4.48 10 10-4.48 10-10 10zm5.5-7.5c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15s-.77.97-.94 1.17c-.18.2-.35.22-.65.07-.3-.14-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.52-.08-.15-.68-1.64-.93-2.24-.24-.58-.49-.5-.68-.51l-.58-.01c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.21 3.09.15.2 2.1 3.2 5.1 4.48.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
         Pedir Ahora
       </a>
@@ -942,9 +1247,14 @@
         <div class="menu-modal-title">Nuestra <span>Carta</span></div>
         <p class="menu-modal-sub">Tel: 641 009 470 · 643 641 856 · Servicio a domicilio</p>
       </div>
-      <button class="menu-close-btn" onclick="closeMenu()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="cart-btn" onclick="openCart()" style="font-size:.8rem;padding:.45rem .9rem">
+          🛒 <span id="cartCountHeader">0</span>
+        </button>
+        <button class="menu-close-btn" onclick="closeMenu()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
     </div>
     <div class="modal-discount">
       <div class="modal-discount-pct">50%</div>
@@ -958,75 +1268,751 @@
       <button class="modal-tab" onclick="switchCat('complementos',this)">🍗 Compl.</button>
       <button class="modal-tab" onclick="switchCat('extras',this)">➕ Extras</button>
     </div>
-    <div class="modal-body">
-      <div class="cat-panel active" id="cat-kapsalone">
-        <div class="cat-item"><div class="cat-item-emoji">🥔🥩</div><div class="cat-item-info"><div class="cat-item-name">Patatas con Carne de Kebab, salsa y queso</div><div class="cat-item-desc">Pollo / Ternera / Mixto · Gratinado</div></div><div class="cat-item-prices"><span class="price-chip">P <strong>8€</strong></span><span class="price-chip">G <strong>13,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥔🥩🥓</div><div class="cat-item-info"><div class="cat-item-name">Patatas con carne, bacon, salsa y queso</div><div class="cat-item-desc">Pollo / Ternera / Mixto · Gratinado</div></div><div class="cat-item-prices"><span class="price-chip">P <strong>8,50€</strong></span><span class="price-chip">G <strong>14€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥔🥩🥓🍖</div><div class="cat-item-info"><div class="cat-item-name">Patatas con carne, bacon, york, salsa y queso</div><div class="cat-item-desc">Pollo / Ternera / Mixto · Gratinado</div></div><div class="cat-item-prices"><span class="price-chip">P <strong>8,50€</strong></span><span class="price-chip">G <strong>14€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥔🥩🌭</div><div class="cat-item-info"><div class="cat-item-name">Patatas con carne, bacon, york, chorizo</div><div class="cat-item-desc">Pollo / Ternera / Mixto · Gratinado</div></div><div class="cat-item-prices"><span class="price-chip">P <strong>8,50€</strong></span><span class="price-chip">G <strong>14€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥔🍖🥓</div><div class="cat-item-info"><div class="cat-item-name">Patatas con jamón york, bacon y queso</div><div class="cat-item-desc">Gratinado</div></div><div class="cat-item-prices"><span class="price-chip">P <strong>8,50€</strong></span><span class="price-chip">G <strong>14€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥔🧀</div><div class="cat-item-info"><div class="cat-item-name">Patatas 4 Quesos</div><div class="cat-item-desc">Gratinado</div></div><div class="cat-item-prices"><span class="price-chip">P <strong>7€</strong></span><span class="price-chip">G <strong>12,50€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">⭐</div><div class="cat-item-info"><div class="cat-item-name">Patatas Carne</div><div class="cat-item-desc">La más pedida</div></div><div class="cat-item-prices"><span class="price-chip green">P <strong>3€</strong></span><span class="price-chip green">G <strong>4€</strong></span></div></div>
+    <div class="modal-body" id="modalBody">
+      <!-- ORDER SYSTEM EMBEDDED -->
+      <!-- DELIVERY TYPE -->
+<div class="delivery-toggle">
+  <button class="toggle-btn active" id="btnDomicilio" onclick="setDelivery('domicilio')">🛵 A domicilio</button>
+  <button class="toggle-btn" id="btnRecoger" onclick="setDelivery('recoger')">🏠 Recoger en local</button>
+</div>
+
+<!-- ADDRESS FORM -->
+<div class="address-box show" id="addressBox">
+  <h3>📍 Dirección de entrega</h3>
+  <div class="addr-row">
+    <div class="addr-group">
+      <label>Calle y número *</label>
+      <input type="text" id="addrStreet" placeholder="Ej: C/ Mayor 14">
+    </div>
+    <div class="addr-group">
+      <label>Piso / Puerta</label>
+      <input type="text" id="addrFloor" placeholder="Ej: 2ºA">
+    </div>
+  </div>
+  <div class="addr-row">
+    <div class="addr-group">
+      <label>Localidad *</label>
+      <input type="text" id="addrCity" placeholder="Ej: Espartinas">
+    </div>
+    <div class="addr-group">
+      <label>Código postal</label>
+      <input type="text" id="addrZip" placeholder="Ej: 41807">
+    </div>
+  </div>
+</div>
+
+<!-- NAME -->
+<div class="name-box">
+  <h3>👤 Tu nombre</h3>
+  <input type="text" id="customerName" placeholder="¿Cómo te llamamos?">
+</div>
+
+<!-- CATEGORY TABS -->
+<div class="cat-tabs">
+  <button class="cat-tab active" onclick="showCat('kebabs',this)">🌯 Kebabs</button>
+  <button class="cat-tab" onclick="showCat('kapsalone',this)">🥔 Kapsalone</button>
+  <button class="cat-tab" onclick="showCat('ofertas',this)">🎉 Ofertas</button>
+  <button class="cat-tab" onclick="showCat('pizzas',this)">🍕 Pizzas</button>
+  <button class="cat-tab" onclick="showCat('complementos',this)">🍗 Compl.</button>
+</div>
+
+<!-- ══ KEBABS ══ -->
+<div class="cat-panel active" id="cat-kebabs">
+  <div class="section-sep">🌯 Kebabs & Dürüm</div>
+
+  <!-- PITA KEBAB -->
+  <div class="menu-item" id="item-pita">
+    <div class="item-main" onclick="toggleConfig('pita')">
+      <div class="item-emoji">🌯</div>
+      <div class="item-info">
+        <div class="item-name">Menú Pita Kebab</div>
+        <div class="item-desc">Pollo / Ternera / Mixto · Patatas + Bebida</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'pita','Solo','4.50')">Solo 4,50€</span>
+          <span class="price-opt" onclick="selectSize(event,'pita','Menú','7.00')">Menú 7,00€</span>
+        </div>
       </div>
-      <div class="cat-panel" id="cat-kebabs">
-        <div class="cat-item"><div class="cat-item-emoji">🌯</div><div class="cat-item-info"><div class="cat-item-name">Menú Pita Kebab</div><div class="cat-item-desc">Pollo/Ternera/Mixto · Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>4,50€</strong></span><span class="price-chip">Menú <strong>7€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🫔</div><div class="cat-item-info"><div class="cat-item-name">Menú Dürüm</div><div class="cat-item-desc">Pollo/Ternera/Mixto · Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>5€</strong></span><span class="price-chip">Menú <strong>7,90€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🫔✨</div><div class="cat-item-info"><div class="cat-item-name">Menú Dürüm XL</div><div class="cat-item-desc">Pollo/Ternera/Mixto · Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>8€</strong></span><span class="price-chip">Menú <strong>10€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🔥</div><div class="cat-item-info"><div class="cat-item-name">Dürüm Gratinado</div><div class="cat-item-desc">Al horno</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>7€</strong></span><span class="price-chip">Menú <strong>9€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍽️</div><div class="cat-item-info"><div class="cat-item-name">Menú Plato Kebab</div><div class="cat-item-desc">Pan y Ensalada · Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">Peq <strong>6€</strong></span><span class="price-chip">Grd <strong>8€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🫓</div><div class="cat-item-info"><div class="cat-item-name">Menú Lahmacun</div><div class="cat-item-desc">Pizza Turca · Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>5,90€</strong></span><span class="price-chip">Menú <strong>8,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍔</div><div class="cat-item-info"><div class="cat-item-name">Hamburguesa Pollo</div><div class="cat-item-desc">Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>4€</strong></span><span class="price-chip">Menú <strong>6,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🫔🌟</div><div class="cat-item-info"><div class="cat-item-name">Menú Dürüm Crispy</div><div class="cat-item-desc">Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>7€</strong></span><span class="price-chip">Menú <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🌮</div><div class="cat-item-info"><div class="cat-item-name">Menú Taco</div><div class="cat-item-desc">Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip">1ud <strong>2,50€</strong></span><span class="price-chip">3ud <strong>9€</strong></span></div></div>
+      <button class="add-btn" onclick="toggleConfig('pita');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-pita">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'pita-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'pita-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'pita-carne')">Mixto</div>
+        </div>
       </div>
-      <div class="cat-panel" id="cat-ofertas">
-        <div class="cat-item featured"><div class="cat-item-emoji">👫</div><div class="cat-item-info"><div class="cat-item-name">Menú Pareja</div><div class="cat-item-desc">2 Dürüm · 2 Patatas + 2 Bebida</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>15€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🫔🫔🫔</div><div class="cat-item-info"><div class="cat-item-name">Menú 3 Dürüm</div><div class="cat-item-desc">+ Cola 2L</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>16€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🌯🌯🌯</div><div class="cat-item-info"><div class="cat-item-name">Menú 3 Pita Kebab</div><div class="cat-item-desc">+ Cola 2L</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>14,50€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🌯🫔</div><div class="cat-item-info"><div class="cat-item-name">2 Kebab + 2 Dürüm</div><div class="cat-item-desc">+ Cola 2L</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>20€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🌯🫔</div><div class="cat-item-info"><div class="cat-item-name">1 Kebab + 1 Dürüm</div><div class="cat-item-desc">Patatas + 2 Bebida</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>13,50€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">📦</div><div class="cat-item-info"><div class="cat-item-name">Box Kebab</div><div class="cat-item-desc">Patatas o Arroz · Salsa Kebab</div></div><div class="cat-item-prices"><span class="price-chip green">Peq <strong>4€</strong></span><span class="price-chip green">Grd <strong>7€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🍕🍕</div><div class="cat-item-info"><div class="cat-item-name">2 Pizzas Medianas</div><div class="cat-item-desc">Cola 2L</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>15€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🍕🫔</div><div class="cat-item-info"><div class="cat-item-name">Pizza + Dürüm + Kebab</div><div class="cat-item-desc">Bebida 2L</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>17,50€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🎁</div><div class="cat-item-info"><div class="cat-item-name">Menú Combo</div><div class="cat-item-desc">2 Alitas · 2 Finger · 2 Nuggets · Patatas + Bebida</div></div><div class="cat-item-prices"><span class="price-chip green"><strong>10€</strong></span></div></div>
-        <div class="cat-item featured"><div class="cat-item-emoji">🫓</div><div class="cat-item-info"><div class="cat-item-name">Quesadilla Imperial</div><div class="cat-item-desc"></div></div><div class="cat-item-prices"><span class="price-chip green">Solo <strong>5,50€</strong></span><span class="price-chip green">Menú <strong>8€</strong></span></div></div>
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ambas</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Sin salsa</div>
+        </div>
       </div>
-      <div class="cat-panel" id="cat-pizzas">
-        <div class="cat-pizza-header"><span>🍕 Masa Fresca</span><span>Mediana 30cm <strong>7,50€</strong></span><span>Grande 33cm <strong>9,50€</strong></span></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍕</div><div class="cat-item-info"><div class="cat-item-name">Pizza Kebab</div><div class="cat-item-desc">Tomate · Queso · Carne de Kebab · Salsa Kebab · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍕</div><div class="cat-item-info"><div class="cat-item-name">Pizza Carbonara</div><div class="cat-item-desc">Queso · Nata · Pavo · Champiñones · Cebolla · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍕</div><div class="cat-item-info"><div class="cat-item-name">Pizza Barbacoa</div><div class="cat-item-desc">Tomate · Queso · Carne Picada · Salsa Barbacoa · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍕</div><div class="cat-item-info"><div class="cat-item-name">Pizza Alemana</div><div class="cat-item-desc">Tomate · Queso · Salchicha · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🧀</div><div class="cat-item-info"><div class="cat-item-name">Pizza Cuatro Quesos</div><div class="cat-item-desc">Tomate · Mezcla de quesos · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍕</div><div class="cat-item-info"><div class="cat-item-name">Pizza Jamón</div><div class="cat-item-desc">Tomate · Queso · Jamón · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥓</div><div class="cat-item-info"><div class="cat-item-name">Pizza Bacon</div><div class="cat-item-desc">Tomate · Bacon · Queso · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🐟</div><div class="cat-item-info"><div class="cat-item-name">Pizza Atún</div><div class="cat-item-desc">Tomate · Queso · Atún · Aceituna negra · Cebolla · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍅</div><div class="cat-item-info"><div class="cat-item-name">Pizza Margarita</div><div class="cat-item-desc">Tomate · Queso · Orégano</div></div><div class="cat-item-prices"><span class="price-chip">M <strong>7,50€</strong></span><span class="price-chip">G <strong>9,50€</strong></span></div></div>
+      <div class="config-section">
+        <div class="config-label">➕ Extras (precio adicional)</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Huevo +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Queso +0,50€</div>
+        </div>
       </div>
-      <div class="cat-panel" id="cat-complementos">
-        <div class="cat-item"><div class="cat-item-emoji">🍗</div><div class="cat-item-info"><div class="cat-item-name">Alitas de Pollo (6 uni)</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>5€</strong></span><span class="price-chip">Menú <strong>7,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍗</div><div class="cat-item-info"><div class="cat-item-name">Nuggets de Pollo (7 uni)</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>4€</strong></span><span class="price-chip">Menú <strong>6€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍢</div><div class="cat-item-info"><div class="cat-item-name">Bolitas de Pollo (15 uni)</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>4€</strong></span><span class="price-chip">Menú <strong>6,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍗</div><div class="cat-item-info"><div class="cat-item-name">Finger de Pollo (6 uni)</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>5€</strong></span><span class="price-chip">Menú <strong>7,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥟</div><div class="cat-item-info"><div class="cat-item-name">Samosa</div></div><div class="cat-item-prices"><span class="price-chip">Solo <strong>4€</strong></span><span class="price-chip">Menú <strong>6,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🌿</div><div class="cat-item-info"><div class="cat-item-name">Pollo o Vegetal (4 uni)</div></div><div class="cat-item-prices"><span class="price-chip">consultar</span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🧆</div><div class="cat-item-info"><div class="cat-item-name">Falafel (4 uni)</div></div><div class="cat-item-prices"><span class="price-chip"><strong>4€</strong></span></div></div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas especiales</div>
+        <textarea id="note-pita" placeholder="Sin cebolla, más picante..."></textarea>
       </div>
-      <div class="cat-panel" id="cat-extras">
-        <div class="modal-section-title">➕ Extras</div>
-        <div class="cat-item"><div class="cat-item-emoji">🧀</div><div class="cat-item-info"><div class="cat-item-name">Con Queso</div></div><div class="cat-item-prices"><span class="price-chip"><strong>+0,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥚</div><div class="cat-item-info"><div class="cat-item-name">Con Huevo</div></div><div class="cat-item-prices"><span class="price-chip"><strong>+1€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🥩</div><div class="cat-item-info"><div class="cat-item-name">Solo Carne / Extra Carne</div></div><div class="cat-item-prices"><span class="price-chip"><strong>+1€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🍞</div><div class="cat-item-info"><div class="cat-item-name">Con Pan</div></div><div class="cat-item-prices"><span class="price-chip"><strong>+0,70€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">🫙</div><div class="cat-item-info"><div class="cat-item-name">Bote de Salsa</div></div><div class="cat-item-prices"><span class="price-chip"><strong>+0,50€</strong></span></div></div>
-        <div class="modal-section-title" style="margin-top:16px">🥤 Refrescos</div>
-        <div class="cat-item"><div class="cat-item-emoji">🥤</div><div class="cat-item-info"><div class="cat-item-name">Coca Cola, 7up, Fanta, Zero</div></div><div class="cat-item-prices"><span class="price-chip"><strong>1,50€</strong></span></div></div>
-        <div class="cat-item"><div class="cat-item-emoji">💧</div><div class="cat-item-info"><div class="cat-item-name">Agua</div></div><div class="cat-item-prices"><span class="price-chip">consultar</span></div></div>
-        <p style="margin-top:16px;font-size:.8rem;color:#9CA3AF;">Domicilio 1,50€ · Horario: 01:00–16:00 / 19:00–24:30</p>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('pita')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('pita','Menú Pita Kebab')">✓ Añadir al pedido</button>
       </div>
     </div>
+  </div>
+
+  <!-- DURUM -->
+  <div class="menu-item" id="item-durum">
+    <div class="item-main" onclick="toggleConfig('durum')">
+      <div class="item-emoji">🫔</div>
+      <div class="item-info">
+        <div class="item-name">Menú Dürüm</div>
+        <div class="item-desc">Pollo / Ternera / Mixto · Patatas + Bebida</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'durum','Solo','5.00')">Solo 5,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'durum','Menú','7.90')">Menú 7,90€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('durum');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-durum">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'durum-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'durum-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'durum-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ambas</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Sin salsa</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">➕ Extras</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Huevo +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Queso +0,50€</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-durum" placeholder="Sin cebolla, más picante..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('durum')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('durum','Menú Dürüm')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DURUM XL -->
+  <div class="menu-item" id="item-durumxl">
+    <div class="item-main" onclick="toggleConfig('durumxl')">
+      <div class="item-emoji">🫔✨</div>
+      <div class="item-info">
+        <div class="item-name">Menú Dürüm XL</div>
+        <div class="item-desc">Pollo / Ternera / Mixto · Patatas + Bebida</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'durumxl','Solo XL','8.00')">Solo XL 8,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'durumxl','Menú','10.00')">Menú 10,00€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('durumxl');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-durumxl">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'durumxl-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'durumxl-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'durumxl-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ambas</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Sin salsa</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">➕ Extras</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Huevo +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Queso +0,50€</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-durumxl" placeholder="Sin cebolla..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('durumxl')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('durumxl','Menú Dürüm XL')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DURUM GRATINADO -->
+  <div class="menu-item" id="item-durumgrat">
+    <div class="item-main" onclick="toggleConfig('durumgrat')">
+      <div class="item-emoji">🔥</div>
+      <div class="item-info">
+        <div class="item-name">Dürüm Gratinado</div>
+        <div class="item-desc">Al horno, gratinado</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'durumgrat','Solo','7.00')">Solo 7,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'durumgrat','Menú','9.00')">Menú 9,00€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('durumgrat');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-durumgrat">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'durumgrat-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'durumgrat-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'durumgrat-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">➕ Extras</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Queso +0,50€</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-durumgrat" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('durumgrat')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('durumgrat','Dürüm Gratinado')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DURUM CRISPY -->
+  <div class="menu-item" id="item-durumcrispy">
+    <div class="item-main" onclick="toggleConfig('durumcrispy')">
+      <div class="item-emoji">🫔🌟</div>
+      <div class="item-info">
+        <div class="item-name">Menú Dürüm Crispy</div>
+        <div class="item-desc">Patatas + Bebida</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'durumcrispy','Solo','7.00')">Solo 7,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'durumcrispy','Menú','9.50')">Menú 9,50€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('durumcrispy');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-durumcrispy">
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ambas</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Sin salsa</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-durumcrispy" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('durumcrispy')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('durumcrispy','Menú Dürüm Crispy')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HAMBURGUESA -->
+  <div class="menu-item" id="item-burger">
+    <div class="item-main" onclick="toggleConfig('burger')">
+      <div class="item-emoji">🍔</div>
+      <div class="item-info">
+        <div class="item-name">Hamburguesa Pollo</div>
+        <div class="item-desc">Patatas + Bebida</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'burger','Solo','4.00')">Solo 4,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'burger','Menú','6.50')">Menú 6,50€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('burger');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-burger">
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ketchup</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Mayonesa</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">➕ Extras</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Queso +0,50€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Huevo +1€</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-burger" placeholder="Sin lechuga..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('burger')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('burger','Hamburguesa Pollo')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TACO -->
+  <div class="menu-item" id="item-taco">
+    <div class="item-main" onclick="toggleConfig('taco')">
+      <div class="item-emoji">🌮</div>
+      <div class="item-info">
+        <div class="item-name">Menú Taco</div>
+        <div class="item-desc">Patatas + Bebida</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'taco','1 unidad','2.50')">1 ud 2,50€</span>
+          <span class="price-opt" onclick="selectSize(event,'taco','Menú 3 ud','9.00')">3 ud 9,00€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('taco');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-taco">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'taco-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'taco-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'taco-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ambas</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-taco" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('taco')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('taco','Menú Taco')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KAPSALONE ══ -->
+<div class="cat-panel" id="cat-kapsalone">
+  <div class="section-sep">🥔 Kapsalone Gratinado</div>
+  <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:.8rem;color:#14532d;">
+    <strong>50% DESCUENTO</strong> · Con Queso +0,50€ · Solo Carne +1€ · Con Huevo+Queso +1,50€
+  </div>
+
+  <!-- Helper para generar kapsalone items -->
+  <div class="menu-item" id="item-kap1">
+    <div class="item-main" onclick="toggleConfig('kap1')">
+      <div class="item-emoji">🥔🥩</div>
+      <div class="item-info">
+        <div class="item-name">Patatas con Carne de Kebab</div>
+        <div class="item-desc">Salsa y queso gratinado · Pollo/Ternera/Mixto</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'kap1','Pequeña','8.00')">Peq 8,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'kap1','Grande','13.50')">Grd 13,50€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('kap1');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-kap1">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'kap1-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'kap1-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'kap1-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">➕ Extras</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Huevo +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Queso extra +0,50€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Sala Casa +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Arroz +1,40€</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-kap1" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('kap1')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('kap1','Patatas con Carne de Kebab')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-item" id="item-kap2">
+    <div class="item-main" onclick="toggleConfig('kap2')">
+      <div class="item-emoji">🥔🥩🥓</div>
+      <div class="item-info">
+        <div class="item-name">Patatas con carne, bacon, salsa y queso</div>
+        <div class="item-desc">Gratinado · Pollo/Ternera/Mixto</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'kap2','Pequeña','8.50')">Peq 8,50€</span>
+          <span class="price-opt" onclick="selectSize(event,'kap2','Grande','14.00')">Grd 14,00€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('kap2');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-kap2">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'kap2-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'kap2-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'kap2-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">➕ Extras</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Huevo +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Sala Casa +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Arroz +1,40€</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-kap2" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('kap2')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('kap2','Patatas carne, bacon, salsa y queso')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-item" id="item-kap6">
+    <div class="item-main" onclick="toggleConfig('kap6')">
+      <div class="item-emoji">🥔🧀</div>
+      <div class="item-info">
+        <div class="item-name">Patatas 4 Quesos</div>
+        <div class="item-desc">Gratinado</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'kap6','Pequeña','7.00')">Peq 7,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'kap6','Grande','12.50')">Grd 12,50€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('kap6');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-kap6">
+      <div class="config-section">
+        <div class="config-label">➕ Extras</div>
+        <div class="config-options">
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Huevo +1€</div>
+          <div class="config-opt extra" onclick="toggleMulti(this)">Con Arroz +1,40€</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-kap6" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('kap6')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('kap6','Patatas 4 Quesos')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-item" id="item-patcarne">
+    <div class="item-main" onclick="toggleConfig('patcarne')">
+      <div class="item-emoji">⭐</div>
+      <div class="item-info">
+        <div class="item-name">Patatas Carne</div>
+        <div class="item-desc">La más pedida</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'patcarne','Pequeña','3.00')">Peq 3,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'patcarne','Grande','4.00')">Grd 4,00€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('patcarne');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-patcarne">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'patcarne-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'patcarne-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'patcarne-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-patcarne" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('patcarne')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('patcarne','Patatas Carne')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OFERTAS ══ -->
+<div class="cat-panel" id="cat-ofertas">
+  <div class="section-sep">🎉 Ofertas Especiales</div>
+
+  <div class="menu-item" id="item-pareja">
+    <div class="item-main" onclick="toggleConfig('pareja')">
+      <div class="item-emoji">👫</div>
+      <div class="item-info">
+        <div class="item-name">Menú Pareja</div>
+        <div class="item-desc">2 Dürüm · 2 Patatas + 2 Bebida</div>
+        <div class="item-prices"><span class="price-opt selected">15,00€</span></div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('pareja');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-pareja">
+      <div class="config-section">
+        <div class="config-label">🥩 Carne Dürüm 1</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'pareja-c1')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'pareja-c1')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'pareja-c1')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">🥩 Carne Dürüm 2</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'pareja-c2')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'pareja-c2')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'pareja-c2')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ambas</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Sin salsa</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-pareja" placeholder="Ej: Dürüm 1 sin cebolla..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('pareja')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('pareja','Menú Pareja',15)">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-item" id="item-combo">
+    <div class="item-main" onclick="toggleConfig('combo')">
+      <div class="item-emoji">🎁</div>
+      <div class="item-info">
+        <div class="item-name">Menú Combo</div>
+        <div class="item-desc">2 Alitas · 2 Finger · 2 Nuggets · 2 Arroz de Cebolla · Patatas + Bebida</div>
+        <div class="item-prices"><span class="price-opt selected">10,00€</span></div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('combo');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-combo">
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-combo" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('combo')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('combo','Menú Combo',10)">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-item" id="item-boxkebab">
+    <div class="item-main" onclick="toggleConfig('boxkebab')">
+      <div class="item-emoji">📦</div>
+      <div class="item-info">
+        <div class="item-name">Box Kebab</div>
+        <div class="item-desc">Patatas o Arroz · Salsa Kebab · Pollo/Ternera/Mixto</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'boxkebab','Pequeño','4.00')">Peq 4,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'boxkebab','Grande','7.00')">Grd 7,00€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('boxkebab');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-boxkebab">
+      <div class="config-section">
+        <div class="config-label">🥩 Tipo de carne</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'boxkebab-carne')">Pollo</div>
+          <div class="config-opt" onclick="selectOpt(this,'boxkebab-carne')">Ternera</div>
+          <div class="config-opt" onclick="selectOpt(this,'boxkebab-carne')">Mixto</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">🍟 Acompañamiento</div>
+        <div class="config-options">
+          <div class="config-opt selected" onclick="selectOpt(this,'boxkebab-acomp')">Patatas</div>
+          <div class="config-opt" onclick="selectOpt(this,'boxkebab-acomp')">Arroz</div>
+        </div>
+      </div>
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas extra</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-boxkebab" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('boxkebab')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('boxkebab','Box Kebab')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PIZZAS ══ -->
+<div class="cat-panel" id="cat-pizzas">
+  <div class="section-sep">🍕 Pizzas — Masa Fresca</div>
+  <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:.85rem;color:#14532d;font-weight:700;">
+    Mediana 30cm 7,50€ · Grande 33cm 9,50€
+  </div>
+
+  <!-- Pizza template function called via JS for all 9 pizzas -->
+  <div id="pizzas-list"></div>
+</div>
+
+<!-- ══ COMPLEMENTOS ══ -->
+<div class="cat-panel" id="cat-complementos">
+  <div class="section-sep">🍗 Complementos</div>
+
+  <div class="menu-item" id="item-alitas">
+    <div class="item-main" onclick="toggleConfig('alitas')">
+      <div class="item-emoji">🍗</div>
+      <div class="item-info">
+        <div class="item-name">Alitas de Pollo (6 uni)</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'alitas','Solo','5.00')">Solo 5,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'alitas','Menú','7.50')">Menú 7,50€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('alitas');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-alitas">
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ketchup</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-alitas" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('alitas')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('alitas','Alitas de Pollo')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-item" id="item-nuggets">
+    <div class="item-main" onclick="toggleConfig('nuggets')">
+      <div class="item-emoji">🍗</div>
+      <div class="item-info">
+        <div class="item-name">Nuggets de Pollo (7 uni)</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'nuggets','Solo','4.00')">Solo 4,00€</span>
+          <span class="price-opt" onclick="selectSize(event,'nuggets','Menú','6.00')">Menú 6,00€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('nuggets');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-nuggets">
+      <div class="config-section">
+        <div class="config-label">🥫 Salsas</div>
+        <div class="config-options">
+          <div class="config-opt" onclick="toggleMulti(this)">Yogur</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Picante</div>
+          <div class="config-opt" onclick="toggleMulti(this)">Ketchup</div>
+        </div>
+      </div>
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-nuggets" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('nuggets')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('nuggets','Nuggets de Pollo')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-item" id="item-falafel">
+    <div class="item-main" onclick="toggleConfig('falafel')">
+      <div class="item-emoji">🧆</div>
+      <div class="item-info">
+        <div class="item-name">Falafel (4 uni)</div>
+        <div class="item-prices"><span class="price-opt selected">4,00€</span></div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('falafel');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-falafel">
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas</div>
+        <textarea id="note-falafel" placeholder="..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('falafel')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('falafel','Falafel',4)">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    </div>
     <div class="modal-footer">
-      <a href="https://wa.me/34641009470?text=Hola!%20Quiero%20hacer%20un%20pedido" target="_blank" class="modal-wa-btn">
+      <a href="order.html" class="modal-wa-btn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A12 12 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.21-1.25-6.22-3.48-8.52z"/></svg>
         Pedir por WhatsApp
       </a>
@@ -1119,7 +2105,7 @@
         <div class="contact-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
         <div class="contact-item-text"><p>Dirección</p><p>C/ Marqués de Saltillo 26B, Espartinas</p></div>
       </div>
-      <a href="https://wa.me/34641009470?text=Hola!%20Quiero%20hacer%20un%20pedido" target="_blank" class="whatsapp-btn">
+      <a href="order.html" class="whatsapp-btn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A12 12 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.21-1.25-6.22-3.48-8.52z"/></svg>
         Pedir por WhatsApp
       </a>
@@ -1294,43 +2280,318 @@ const DURUM_FRAMES = [
     window.addEventListener('resize', () => { resizeCanvas(); onScroll(); });
   })();
 
+  // ══ ORDER SYSTEM JS ══
+
+// ── STATE ──
+let cart = [];
+let deliveryType = 'domicilio';
+const itemSizes = {};
+
+// ── PIZZA DATA ──
+const PIZZAS = [
+  {id:'pkebab', name:'Pizza Kebab', desc:'Tomate · Queso · Carne de Kebab · Salsa Kebab · Orégano'},
+  {id:'pcarbo', name:'Pizza Carbonara', desc:'Queso · Nata · Pavo · Champiñones · Cebolla · Orégano'},
+  {id:'pbarba', name:'Pizza Barbacoa', desc:'Tomate · Queso · Carne Picada · Salsa Barbacoa · Orégano'},
+  {id:'palem', name:'Pizza Alemana', desc:'Tomate · Queso · Salchicha · Orégano'},
+  {id:'p4q', name:'Pizza Cuatro Quesos', desc:'Tomate · Mezcla de quesos · Orégano'},
+  {id:'pjamon', name:'Pizza Jamón', desc:'Tomate · Queso · Jamón · Orégano'},
+  {id:'pbacon', name:'Pizza Bacon', desc:'Tomate · Bacon · Queso · Orégano'},
+  {id:'patun', name:'Pizza Atún', desc:'Tomate · Queso · Atún · Aceituna negra · Cebolla · Orégano'},
+  {id:'pmarg', name:'Pizza Margarita', desc:'Tomate · Queso · Orégano'},
+];
+
+// Build pizza items
+const pizzaList = document.getElementById('pizzas-list');
+PIZZAS.forEach(p => {
+  pizzaList.innerHTML += `
+  <div class="menu-item" id="item-${p.id}">
+    <div class="item-main" onclick="toggleConfig('${p.id}')">
+      <div class="item-emoji">🍕</div>
+      <div class="item-info">
+        <div class="item-name">${p.name}</div>
+        <div class="item-desc">${p.desc}</div>
+        <div class="item-prices">
+          <span class="price-opt" onclick="selectSize(event,'${p.id}','Mediana 30cm','7.50')">M 7,50€</span>
+          <span class="price-opt" onclick="selectSize(event,'${p.id}','Grande 33cm','9.50')">G 9,50€</span>
+        </div>
+      </div>
+      <button class="add-btn" onclick="toggleConfig('${p.id}');event.stopPropagation()">+</button>
+    </div>
+    <div class="item-config" id="config-${p.id}">
+      <div class="config-section config-note">
+        <div class="config-label">📝 Notas especiales</div>
+        <textarea id="note-${p.id}" placeholder="Sin cebolla, más queso..."></textarea>
+      </div>
+      <div class="config-actions">
+        <button class="btn-cancel" onclick="toggleConfig('${p.id}')">Cancelar</button>
+        <button class="btn-add-cart" onclick="addToCart('${p.id}','${p.name}')">✓ Añadir al pedido</button>
+      </div>
+    </div>
+  </div>`;
+});
+
+// ── UI FUNCTIONS ──
+function showCat(id, btn) {
+  document.querySelectorAll('.cat-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('cat-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function setDelivery(type) {
+  deliveryType = type;
+  document.getElementById('btnDomicilio').classList.toggle('active', type === 'domicilio');
+  document.getElementById('btnRecoger').classList.toggle('active', type === 'recoger');
+  document.getElementById('addressBox').classList.toggle('show', type === 'domicilio');
+  const note = document.getElementById('deliveryNote');
+  if (note) note.style.display = type === 'domicilio' ? '' : 'none';
+}
+
+function toggleConfig(id) {
+  const cfg = document.getElementById('config-' + id);
+  const isOpen = cfg.classList.contains('open');
+  document.querySelectorAll('.item-config.open').forEach(c => {
+    c.classList.remove('open');
+    c.closest('.menu-item')?.classList.remove('item-active');
+  });
+  if (!isOpen) {
+    cfg.classList.add('open');
+    cfg.closest('.menu-item')?.classList.add('item-active');
+    // Auto-select first price option if none selected
+    const priceOpts = document.querySelectorAll(`#item-${id} .price-opt`);
+    if (priceOpts.length > 0 && !priceOpts[0].classList.contains('selected') && !itemSizes[id]) {
+      priceOpts[0].click();
+    }
+    // Wrap non-note sections in grid (once)
+    if (!cfg.querySelector('.config-grid')) {
+      const sections = Array.from(cfg.querySelectorAll('.config-section:not(.config-note)'));
+      if (sections.length >= 2) {
+        const grid = document.createElement('div');
+        grid.className = 'config-grid';
+        sections[0].parentNode.insertBefore(grid, sections[0]);
+        sections.forEach(s => grid.appendChild(s));
+      }
+    }
+    setTimeout(() => cfg.scrollIntoView({behavior:'smooth', block:'nearest'}), 100);
+  }
+}
+
+function selectSize(e, id, label, price) {
+  e.stopPropagation();
+  const container = e.target.closest('.item-prices');
+  container.querySelectorAll('.price-opt').forEach(o => o.classList.remove('selected'));
+  e.target.classList.add('selected');
+  itemSizes[id] = {label, price: parseFloat(price)};
+}
+
+function selectOpt(el, group) {
+  const parent = el.closest('.config-options');
+  parent.querySelectorAll('.config-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleMulti(el) {
+  el.classList.toggle('selected');
+}
+
+// ── CART ──
+function getItemConfig(id) {
+  const cfg = document.getElementById('config-' + id);
+  if (!cfg) return {};
+
+  // Single select groups (carne, size)
+  const singles = {};
+  cfg.querySelectorAll('.config-options').forEach(group => {
+    const label = group.previousElementSibling?.textContent?.trim() || '';
+    const sel = group.querySelector('.config-opt.selected:not(.extra)');
+    if (sel) singles[label] = sel.textContent.trim();
+  });
+
+  // Multi selects (salsas, extras)
+  const extras = [];
+  cfg.querySelectorAll('.config-opt.extra.selected').forEach(el => extras.push(el.textContent.trim()));
+
+  const salsaGroup = Array.from(cfg.querySelectorAll('.config-section')).find(s =>
+    s.querySelector('.config-label')?.textContent.includes('Salsas')
+  );
+  const salsas = [];
+  if (salsaGroup) {
+    salsaGroup.querySelectorAll('.config-opt.selected').forEach(el => salsas.push(el.textContent.trim()));
+  }
+
+  const note = document.getElementById('note-' + id)?.value?.trim() || '';
+  return {singles, extras, salsas, note};
+}
+
+function addToCart(id, name, fixedPrice) {
+  // Validate: must have a size/price selected (unless fixedPrice)
+  if (!fixedPrice) {
+    const priceOpts = document.querySelectorAll(`#item-${id} .price-opt`);
+    if (priceOpts.length > 0 && !itemSizes[id]) {
+      // Auto-select first price option
+      const first = priceOpts[0];
+      first.classList.add('selected');
+      const label = first.textContent.split(' ')[0] + (first.textContent.includes('Solo') ? ' Solo' : '');
+      const priceMatch = first.textContent.match(/([\d,]+)€/);
+      const price = priceMatch ? parseFloat(priceMatch[1].replace(',','.')) : 0;
+      itemSizes[id] = { label: first.textContent.replace(/[\d,]+€/, '').trim(), price };
+    }
+  }
+
+  // Validate: carne must be selected if present
+  const carneGroup = document.querySelector(`#config-${id} .config-options`);
+  if (carneGroup) {
+    const hasSel = carneGroup.querySelector('.config-opt.selected');
+    if (!hasSel) {
+      carneGroup.querySelector('.config-opt')?.classList.add('selected');
+    }
+  }
+
+  const sizeInfo = itemSizes[id];
+  const price = fixedPrice || (sizeInfo ? sizeInfo.price : 0);
+  const sizeLabel = sizeInfo ? sizeInfo.label : '';
+  const config = getItemConfig(id);
+
+  // Build detail string
+  const parts = [];
+  if (sizeLabel) parts.push(sizeLabel);
+  Object.entries(config.singles).forEach(([k, v]) => {
+    if (!k.includes('Salsas')) parts.push(v);
+  });
+  if (config.salsas.length) parts.push('Salsa: ' + config.salsas.join(', '));
+  if (config.extras.length) parts.push(config.extras.join(', '));
+  if (config.note) parts.push('📝 ' + config.note);
+
+  cart.push({ id, name, price, detail: parts.join(' · '), ts: Date.now() });
+
+  // Close config, animate
+  document.getElementById('config-' + id)?.classList.remove('open');
+  updateCartUI();
+
+  // Haptic + visual feedback
+  const btn = document.querySelector(`#item-${id} .add-btn`);
+  if (btn) {
+    btn.textContent = '✓';
+    btn.style.background = 'var(--g)';
+    btn.style.color = '#fff';
+    setTimeout(() => { btn.textContent = '+'; btn.style.background = ''; btn.style.color = ''; }, 1200);
+  }
+  if (navigator.vibrate) navigator.vibrate(40);
+}
+
+function removeFromCart(ts) {
+  cart = cart.filter(i => i.ts !== ts);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.length;
+  document.getElementById('cartCount').textContent = count;
+  const hdr = document.getElementById('cartCountHeader'); if(hdr) hdr.textContent = count;
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('floatBadge').textContent = count;
+
+  const total = cart.reduce((s, i) => s + (i.price || 0), 0);
+  const totalStr = total.toFixed(2).replace('.', ',') + '€';
+  document.getElementById('cartTotal').textContent = totalStr;
+  document.getElementById('floatTotal').textContent = totalStr;
+
+  const floatBtn = document.getElementById('floatCart');
+  floatBtn.classList.toggle('show', count > 0);
+
+  const body = document.getElementById('cartBody');
+  const summary = document.getElementById('cartSummary');
+
+  if (count === 0) {
+    body.innerHTML = '<div class="cart-empty"><div>🛒</div>Añade algo para empezar</div>';
+    summary.style.display = 'none';
+  } else {
+    summary.style.display = 'block';
+    body.innerHTML = cart.map(item => `
+      <div class="cart-line">
+        <div class="cart-line-info">
+          <div class="cart-line-name">${item.name}</div>
+          ${item.detail ? `<div class="cart-line-detail">${item.detail}</div>` : ''}
+        </div>
+        <div class="cart-line-price">${item.price ? item.price.toFixed(2).replace('.',',')+' €' : ''}</div>
+        <button class="cart-line-del" onclick="removeFromCart(${item.ts})">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── SEND ORDER ──
+function sendOrder() {
+  if (cart.length === 0) return;
+
+  const name = document.getElementById('customerName').value.trim();
+  if (!name) { alert('Por favor escribe tu nombre antes de enviar el pedido.'); return; }
+
+  if (deliveryType === 'domicilio') {
+    const street = document.getElementById('addrStreet').value.trim();
+    const city = document.getElementById('addrCity').value.trim();
+    if (!street || !city) { alert('Por favor introduce tu dirección completa.'); return; }
+  }
+
+  // Build WhatsApp message
+  let msg = '🛒 *NUEVO PEDIDO — Kebab Gourmet*\n';
+  msg += '━━━━━━━━━━━━━━━━━━\n\n';
+
+  cart.forEach((item, i) => {
+    msg += `*${i+1}. ${item.name}*`;
+    if (item.price) msg += ` — ${item.price.toFixed(2).replace('.',',')}€`;
+    msg += '\n';
+    if (item.detail) msg += `   ${item.detail}\n`;
+    msg += '\n';
+  });
+
+  const total = cart.reduce((s, i) => s + (i.price || 0), 0);
+  msg += '━━━━━━━━━━━━━━━━━━\n';
+  msg += `💰 *Total estimado: ${total.toFixed(2).replace('.',',')}€*`;
+  if (deliveryType === 'domicilio') msg += ' + 1,50€ domicilio';
+  msg += '\n\n';
+
+  if (deliveryType === 'domicilio') {
+    const street = document.getElementById('addrStreet').value.trim();
+    const floor  = document.getElementById('addrFloor').value.trim();
+    const city   = document.getElementById('addrCity').value.trim();
+    const zip    = document.getElementById('addrZip').value.trim();
+    msg += `🛵 *Entrega a domicilio*\n`;
+    msg += `📍 ${street}${floor ? ', '+floor : ''}\n`;
+    msg += `   ${city}${zip ? ' '+zip : ''}\n\n`;
+  } else {
+    msg += `🏠 *Recojo en local*\n\n`;
+  }
+
+  msg += `👤 *Cliente: ${name}*`;
+
+  const phone = '34648020048';
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+
   // ── MENU MODAL ──
   function openMenu() {
     document.getElementById('menuModal').classList.add('open');
     document.body.style.overflow = 'hidden';
-  }
-  function closeMenu() {
-    document.getElementById('menuModal').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  function switchCat(id, btn) {
-    document.querySelectorAll('.cat-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.modal-tab').forEach(b => b.classList.remove('active'));
-    document.getElementById('cat-' + id).classList.add('active');
-    btn.classList.add('active');
-    // scroll to top of modal body
-    document.querySelector('.modal-body').scrollTop = 0;
-  }
-  // Close on backdrop click
-  document.getElementById('menuModal').addEventListener('click', function(e) {
-    if (e.target === this) closeMenu();
-  });
-  // Close on ESC
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-
-  // ── NAV SCROLL ──
-  window.addEventListener('scroll', () => {
-    const nav = document.querySelector('nav');
-    nav.style.background = window.scrollY > 50
-      ? 'rgba(255,255,255,.98)'
-      : 'rgba(255,255,255,.95)';
-  });
-
-
-  // ── MENU MODAL ──
-  function openMenu() {
-    document.getElementById('menuModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
+    // Scroll modal body to top
+    setTimeout(() => {
+      const mb = document.getElementById('modalBody');
+      if (mb) mb.scrollTop = 0;
+    }, 50);
   }
   function closeMenu() {
     document.getElementById('menuModal').classList.remove('open');
@@ -1377,5 +2638,40 @@ const DURUM_FRAMES = [
     setTimeout(() => { btn.textContent = 'Enviar Mensaje →'; btn.style.background = 'var(--red)'; e.target.reset(); }, 3000);
   }
 </script>
+
+<!-- FLOATING CART BUTTON -->
+<span id="cartCount" style="display:none">0</span>
+<button class="float-cart" id="floatCart" onclick="openCart()">
+  🛒 Ver pedido
+  <div class="float-badge" id="floatBadge">0</div>
+  <span id="floatTotal" style="font-size:.85rem;opacity:.85"></span>
+</button>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-handle"></div>
+  <div class="cart-header">
+    <h2>🛒 Tu Pedido</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty"><div>🛒</div>Añade algo para empezar</div>
+  </div>
+  <div class="cart-summary" id="cartSummary" style="display:none">
+    <div class="cart-total-row">
+      <span>Total estimado</span>
+      <div class="cart-total-val" id="cartTotal">0,00€</div>
+    </div>
+    <p class="delivery-note" id="deliveryNote">+ 1,50€ servicio a domicilio</p>
+    <button class="btn-send-order" onclick="sendOrder()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.95 11.95 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A12 12 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.21-1.25-6.22-3.48-8.52z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+  </div>
+</div>
+
+
+
 </body>
 </html>
