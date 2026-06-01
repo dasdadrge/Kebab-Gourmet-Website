@@ -1146,6 +1146,14 @@
   .float-cart { z-index: 2100; }
   .cart-overlay { z-index: 2200; }
   .cart-drawer { z-index: 2300; }
+
+  .bebida-input {
+    width: 100%; background: #fff; border: 1px solid var(--b);
+    border-radius: 8px; padding: .55rem .8rem;
+    font-family: 'Karla', sans-serif; font-size: .88rem; color: var(--t);
+    outline: none; margin-top: 2px;
+  }
+  .bebida-input:focus { border-color: #F97316; }
 </style>
 </head>
 <body>
@@ -2344,7 +2352,8 @@ function setDelivery(type) {
   document.getElementById('btnRecoger').classList.toggle('active', type === 'recoger');
   document.getElementById('addressBox').classList.toggle('show', type === 'domicilio');
   const note = document.getElementById('deliveryNote');
-  if (note) note.style.display = type === 'domicilio' ? '' : 'none';
+  if (note) note.style.display = '';
+  updateCartUI();
 }
 
 function toggleConfig(id) {
@@ -2357,6 +2366,20 @@ function toggleConfig(id) {
   if (!isOpen) {
     cfg.classList.add('open');
     cfg.closest('.menu-item')?.classList.add('item-active');
+    // Add bebida field if item has a Menú price and doesn't already have one
+    const hasMenu = Array.from(document.querySelectorAll(`#item-${id} .price-opt`))
+      .some(o => o.textContent.includes('Menú') || o.textContent.includes('menú'));
+    if (hasMenu && !cfg.querySelector('.bebida-section')) {
+      const noteSection = cfg.querySelector('.config-note');
+      const bebidaDiv = document.createElement('div');
+      bebidaDiv.className = 'config-section bebida-section';
+      bebidaDiv.innerHTML = `
+        <div class="config-label">🥤 Bebida del menú</div>
+        <input type="text" class="bebida-input" id="bebida-${id}" placeholder="Ej: Coca-Cola, agua, Fanta naranja...">
+      `;
+      if (noteSection) cfg.insertBefore(bebidaDiv, noteSection);
+      else cfg.insertBefore(bebidaDiv, cfg.querySelector('.config-actions'));
+    }
     // Auto-select first price option if none selected
     const priceOpts = document.querySelectorAll(`#item-${id} .price-opt`);
     if (priceOpts.length > 0 && !priceOpts[0].classList.contains('selected') && !itemSizes[id]) {
@@ -2419,8 +2442,9 @@ function getItemConfig(id) {
     salsaGroup.querySelectorAll('.config-opt.selected').forEach(el => salsas.push(el.textContent.trim()));
   }
 
-  const note = document.getElementById('note-' + id)?.value?.trim() || '';
-  return {singles, extras, salsas, note};
+  const note   = document.getElementById('note-' + id)?.value?.trim() || '';
+  const bebida = document.getElementById('bebida-' + id)?.value?.trim() || '';
+  return {singles, extras, salsas, note, bebida};
 }
 
 function addToCart(id, name, fixedPrice) {
@@ -2460,9 +2484,18 @@ function addToCart(id, name, fixedPrice) {
   });
   if (config.salsas.length) parts.push('Salsa: ' + config.salsas.join(', '));
   if (config.extras.length) parts.push(config.extras.join(', '));
+  if (config.bebida) parts.push('🥤 ' + config.bebida);
   if (config.note) parts.push('📝 ' + config.note);
 
-  cart.push({ id, name, price, detail: parts.join(' · '), ts: Date.now() });
+  // Calculate extras surcharge from selected extras
+  let extrasTotal = 0;
+  config.extras.forEach(ex => {
+    const m = ex.match(/\+([\d,]+)€/);
+    if (m) extrasTotal += parseFloat(m[1].replace(',','.'));
+  });
+  const finalPrice = price + extrasTotal;
+
+  cart.push({ id, name, price: finalPrice, basePrice: price, detail: parts.join(' · '), ts: Date.now() });
 
   // Close config, animate
   document.getElementById('config-' + id)?.classList.remove('open');
@@ -2491,10 +2524,22 @@ function updateCartUI() {
   document.getElementById('cartCount').textContent = count;
   document.getElementById('floatBadge').textContent = count;
 
-  const total = cart.reduce((s, i) => s + (i.price || 0), 0);
+  const subtotal = cart.reduce((s, i) => s + (i.price || 0), 0);
+  const deliveryCost = deliveryType === 'domicilio' ? 1.50 : 0;
+  const total = subtotal + deliveryCost;
+  const subtotalStr = subtotal.toFixed(2).replace('.', ',') + '€';
   const totalStr = total.toFixed(2).replace('.', ',') + '€';
   document.getElementById('cartTotal').textContent = totalStr;
-  document.getElementById('floatTotal').textContent = totalStr;
+  document.getElementById('floatTotal').textContent = subtotalStr;
+  // Update delivery note
+  const dn = document.getElementById('deliveryNote');
+  if (dn) {
+    dn.textContent = deliveryType === 'domicilio'
+      ? `Subtotal ${subtotalStr} + 1,50€ envío = ${totalStr}`
+      : 'Recogida en local — sin coste de envío';
+  }
+  const lbl = document.getElementById('cartTotalLabel');
+  if (lbl) lbl.textContent = deliveryType === 'domicilio' ? 'Total (con envío)' : 'Total';
 
   const floatBtn = document.getElementById('floatCart');
   floatBtn.classList.toggle('show', count > 0);
@@ -2557,11 +2602,17 @@ function sendOrder() {
     msg += '\n';
   });
 
-  const total = cart.reduce((s, i) => s + (i.price || 0), 0);
+  const subtotalOrder = cart.reduce((s, i) => s + (i.price || 0), 0);
+  const deliveryOrder = deliveryType === 'domicilio' ? 1.50 : 0;
+  const totalOrder = subtotalOrder + deliveryOrder;
   msg += '━━━━━━━━━━━━━━━━━━\n';
-  msg += `💰 *Total estimado: ${total.toFixed(2).replace('.',',')}€*`;
-  if (deliveryType === 'domicilio') msg += ' + 1,50€ domicilio';
-  msg += '\n\n';
+  if (deliveryType === 'domicilio') {
+    msg += `💰 *Subtotal: ${subtotalOrder.toFixed(2).replace('.',',')}€*\n`;
+    msg += `🛵 *Envío: 1,50€*\n`;
+    msg += `✅ *TOTAL: ${totalOrder.toFixed(2).replace('.',',')}€*\n\n`;
+  } else {
+    msg += `✅ *TOTAL: ${totalOrder.toFixed(2).replace('.',',')}€*\n\n`;
+  }
 
   if (deliveryType === 'domicilio') {
     const street = document.getElementById('addrStreet').value.trim();
@@ -2660,7 +2711,7 @@ function sendOrder() {
   </div>
   <div class="cart-summary" id="cartSummary" style="display:none">
     <div class="cart-total-row">
-      <span>Total estimado</span>
+      <span id="cartTotalLabel">Total</span>
       <div class="cart-total-val" id="cartTotal">0,00€</div>
     </div>
     <p class="delivery-note" id="deliveryNote">+ 1,50€ servicio a domicilio</p>
